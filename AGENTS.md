@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Landing page lives in `src/components/landing/` (`sections.tsx`, `mocks.tsx`, `reveal.tsx`, `config.ts`) and is composed in `src/routes/index.tsx`. Why: one page, sections kept out of the route file.
+- Entrance animations use the `<Reveal>` wrapper plus the `.seq`/`.line-grow`/`.draw-check` classes in `src/styles.css`; never nest a Reveal holding `.seq` children inside another Reveal. Why: `.reveal.is-in .seq` would fire from the outer one.
+- Looping icon motion uses the `anim-*` utilities in `src/styles.css`, all disabled under `prefers-reduced-motion`. Why: no animation library is installed.
+- Checkout and legal link destinations are set only in `src/components/landing/config.ts`. Why: single place to update when links change.
+- The header logo is a CDN asset pointer (`src/assets/*.asset.json`); the favicon is a real file in `public/`.
