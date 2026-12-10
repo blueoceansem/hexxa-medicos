@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { CHECKOUT_URLS, LEGAL_URLS } from "./config";
-import { AgendaMock, BookingMock, HeroMock, WhatsAppMock } from "./mocks";
+import { AgendaMock, BookingMock, ConfirmationMock, HeroMock, InboxMock } from "./mocks";
 import { Reveal, seq } from "./reveal";
 
 const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
@@ -196,18 +196,23 @@ export function Pain() {
             Quanto tempo a sua equipe gasta por dia só para marcar e confirmar consultas?
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2">
-          {PAINS.map((p, i) => (
-            <Reveal key={p.text} delay={i * 110}>
-              <article className="group relative flex h-full gap-5 rounded-2xl border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-soft sm:p-7">
-                <IconBadge icon={p.icon} anim={p.anim} />
-                <p className="text-[15px] leading-relaxed text-body sm:text-base">{p.text}</p>
-                <span className="absolute top-5 right-6 text-xs font-semibold text-muted-foreground/60 tabular-nums">
-                  0{i + 1}
-                </span>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-16">
+          <Reveal variant="left">
+            <InboxMock />
+          </Reveal>
+          <div className="grid gap-4">
+            {PAINS.map((p, i) => (
+              <Reveal key={p.text} delay={i * 110}>
+                <article className="group relative flex h-full items-center gap-5 rounded-2xl border bg-background p-5 pr-12 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-soft sm:p-6 sm:pr-14">
+                  <IconBadge icon={p.icon} anim={p.anim} />
+                  <p className="text-[15px] leading-relaxed text-body sm:text-base">{p.text}</p>
+                  <span className="absolute top-4 right-5 text-xs font-semibold text-muted-foreground/60 tabular-nums">
+                    0{i + 1}
+                  </span>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -248,7 +253,7 @@ const PILLARS: { title: string; text: string; mock: ReactNode }[] = [
   {
     title: "Confirmação automática",
     text: "A Hexxa confirma a consulta pelo WhatsApp. O paciente confirma ou pede outro horário, e a resposta aparece na agenda.",
-    mock: <WhatsAppMock />,
+    mock: <ConfirmationMock />,
   },
 ];
 
@@ -275,7 +280,10 @@ export function Solution() {
               <div
                 className={cn(
                   container,
-                  "grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20",
+                  "grid items-center gap-12 py-16 sm:py-24 lg:gap-16",
+                  flip
+                    ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
+                    : "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
                 )}
               >
                 <Reveal variant={flip ? "right" : "left"} className={cn(flip && "lg:order-2")}>

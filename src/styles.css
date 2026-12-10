@@ -79,6 +79,11 @@
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-wa-header: var(--wa-header);
+  --color-wa-header-foreground: var(--wa-header-foreground);
+  --color-wa-wall: var(--wa-wall);
+  --color-wa-out: var(--wa-out);
+  --color-wa-tick: var(--wa-tick);
   --shadow-soft: var(--elev-soft);
   --shadow-lift: var(--elev-lift);
   --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -115,6 +120,12 @@
   --success-soft: oklch(0.943 0.031 157.2);
   --warning: oklch(0.531 0.117 63.9);
   --warning-soft: oklch(0.96 0.03 85.6);
+  /* WhatsApp chat look, used only inside the illustrative phone conversations */
+  --wa-header: oklch(0.53 0.105 170);
+  --wa-header-foreground: oklch(1 0 0);
+  --wa-wall: oklch(0.938 0.012 80);
+  --wa-out: oklch(0.955 0.07 145);
+  --wa-tick: oklch(0.72 0.115 228);
   --elev-soft: 0 1px 2px oklch(0.227 0.006 156.7 / 4%), 0 14px 36px -16px oklch(0.227 0.006 156.7 / 14%);
   --elev-lift: 0 2px 4px oklch(0.227 0.006 156.7 / 5%), 0 28px 60px -24px oklch(0.267 0.04 170.8 / 28%);
   --chart-1: oklch(0.388 0.067 170);
