@@ -1,6 +1,6 @@
 // Checkout destinations for each plan. While empty, the plan buttons stay on the plans section.
 export const CHECKOUT_URLS = {
-  basico: "",
+  basico: "https://app.medicos.hexxa.io/cadastro/basico",
   avancado: "https://app.medicos.hexxa.io/cadastro/avancado",
 } as const;
 
