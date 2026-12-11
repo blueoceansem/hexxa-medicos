@@ -116,6 +116,14 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
+        {/* Tag do Google (GTM-TM95JJ5P): logo após a abertura do <head>, uma vez por página */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TM95JJ5P" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          }}
+        />
         <HeadContent />
       </head>
       <body>
